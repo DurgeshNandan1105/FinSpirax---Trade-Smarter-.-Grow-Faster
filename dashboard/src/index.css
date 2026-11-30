@@ -841,3 +841,60 @@ hr {
 .action:hover {
   background-color: rgb(212, 212, 212);
 }
+
+
+/* =========================================================
+   DARK THEME SYSTEM FOR DASHBOARD
+   ========================================================= */
+body.dark-theme {
+  background-color: #0f172a !important;
+  color: #f1f5f9 !important;
+}
+
+body.dark-theme .menu-container {
+  background-color: #1e293b !important;
+  border-bottom: 1px solid #334155 !important;
+}
+
+body.dark-theme .menu {
+  color: #94a3b8 !important;
+}
+
+body.dark-theme .menu.selected {
+  color: #00d2ff !important;
+}
+
+body.dark-theme .watchlist-container {
+  background-color: #1e293b !important;
+  border-right: 1px solid #334155 !important;
+}
+
+body.dark-theme .search-container {
+  border-bottom: 1px solid #334155 !important;
+}
+
+body.dark-theme .search {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border: 1px solid #334155 !important;
+}
+
+body.dark-theme .item {
+  color: #cbd5e1 !important;
+  border-bottom: 1px solid #334155 !important;
+}
+
+body.dark-theme .content {
+  background-color: #0f172a !important;
+  color: #f1f5f9 !important;
+}
+
+body.dark-theme .table {
+  border-color: #334155 !important;
+}
+
+body.dark-theme .profile-dropdown {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}

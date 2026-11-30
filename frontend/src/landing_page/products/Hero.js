@@ -10,8 +10,8 @@ function Hero() {
         </h3>
         <p className="mt-3 mb-5">
           Check out our{" "}
-          <a href="" style={{ textDecoration: "none" }}>
-            investment offerings <i class="fa-solid fa-arrow-right-long"></i>
+          <a href="http://localhost:3000/apps" style={{ textDecoration: "none" }}>
+            investment offerings <i className="fa-solid fa-arrow-right-long"></i>
           </a>
         </p>
       </div>

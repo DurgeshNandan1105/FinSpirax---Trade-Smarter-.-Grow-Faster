@@ -1,4 +1,5 @@
-require("dotenv").config();
+const path = require("path");
+require("dotenv").config({ path: path.resolve(__dirname, ".env") });
 
 const express = require("express");
 const mongoose = require("mongoose");
@@ -20,9 +21,15 @@ const uri = process.env.MONGO_URI;
 
 app.use(
   cors({
-    origin: ["http://localhost:3000", "http://localhost:3001"], // Allow your React frontend
-    methods: ["GET", "POST", "PUT", "DELETE"],
-    credentials: true, // Allow cookies
+    origin: (origin, callback) => {
+      // Allow any localhost port (3000, 3001, 3002, 3003, 5173, etc.) or no origin
+      if (!origin || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
+        return callback(null, true);
+      }
+      return callback(null, true);
+    },
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    credentials: true,
   }),
 );
 
@@ -32,6 +39,7 @@ app.use(cookieParser());
 
 
 app.use("/", authRoute);
+app.use("/api/finora", require("./Routes/FinoraRoute"));
 
 app.get("/allHoldings", async (req, res) => {
   try {
@@ -85,7 +93,8 @@ mongoose
     console.error("MongoDB connection failed:", err);
   });
 
-// require("dotenv").config();
+// const path = require("path");
+require("dotenv").config({ path: path.resolve(__dirname, ".env") });
 
 // const express = require("express");
 // const mongoose = require("mongoose");
@@ -107,6 +116,7 @@ mongoose
 // app.use(cookieParser());
 // app.use(express.json());
 // app.use("/", authRoute);
+app.use("/api/finora", require("./Routes/FinoraRoute"));
 
 // // for dummies data
 // // app.get("/addHoldings", async (req, res) => {

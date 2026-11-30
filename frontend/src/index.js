@@ -19,6 +19,7 @@ import SupportPage from "./landing_page/support/SupportPage";
 import Navbar from "./landing_page/Navbar";
 import Footer from "./landing_page/Footer";
 import NotFound from "./landing_page/NotFound";
+import FinoraChatbot from "./landing_page/FinoraChatbot";
 
 import "react-toastify/dist/ReactToastify.css";
 
@@ -30,26 +31,29 @@ root.render(
       <Navbar />
 
       <Routes>
+        {/* Home page is the first page shown when anyone visits */}
         <Route path="/" element={<HomePage />} />
 
-        <Route path="/login" element={<Login />} />
-
+        {/* Signup page opens "Open a free demat and trading account online" */}
         <Route path="/signup" element={<Signup />} />
 
-        <Route path="/dashboard" element={<Home />} />
+        {/* Login page */}
+        <Route path="/login" element={<Login />} />
 
+        {/* Informational pages accessible to all visitors */}
         <Route path="/about" element={<AboutPage />} />
-
         <Route path="/product" element={<ProductPage />} />
-
         <Route path="/pricing" element={<PricingPage />} />
-
         <Route path="/support" element={<SupportPage />} />
+
+        {/* Dashboard shortcut */}
+        <Route path="/dashboard" element={<Home />} />
 
         <Route path="*" element={<NotFound />} />
       </Routes>
 
       <Footer />
+      <FinoraChatbot />
     </BrowserRouter>
   </CookiesProvider>,
 );

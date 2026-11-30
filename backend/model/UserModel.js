@@ -6,22 +6,31 @@ const userSchema = new mongoose.Schema({
     type: String,
     required: [true, "Your email address is required"],
     unique: true,
+    lowercase: true,
+    trim: true,
   },
   username: {
     type: String,
     required: [true, "Your username is required"],
+    trim: true,
   },
   password: {
     type: String,
     required: [true, "Your password is required"],
+    minlength: [8, "Password must be at least 8 characters long"],
+  },
+  isEmailVerified: {
+    type: Boolean,
+    default: false,
   },
   createdAt: {
     type: Date,
-    default: new Date(),
+    default: Date.now,
   },
 });
 
 userSchema.pre("save", async function () {
+  if (!this.isModified("password")) return;
   this.password = await bcrypt.hash(this.password, 12);
 });
 

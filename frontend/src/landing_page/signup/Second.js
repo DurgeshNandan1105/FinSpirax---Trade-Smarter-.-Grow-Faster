@@ -15,7 +15,7 @@ function Second() {
             style={{ width: "85%" }}
             onError={(e) => {
               e.target.onerror = null;
-              e.target.src = "media/images/steps-acop.svg";
+              e.target.src = "media/images/finspirax home.png";
             }}
           />
         </div>

@@ -168,3 +168,89 @@ span a {
   text-decoration: none;
   color: rgba(0, 212, 255, 1);
 }
+
+
+/* =========================================================
+   DARK & BRIGHT MODE GLOBAL THEME SYSTEM
+   ========================================================= */
+body.dark-theme,
+[data-theme="dark"] body {
+  background-color: #0f172a !important;
+  color: #f1f5f9 !important;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-theme h1,
+body.dark-theme h2,
+body.dark-theme h3,
+body.dark-theme h4,
+body.dark-theme h5,
+body.dark-theme h6 {
+  color: #ffffff !important;
+}
+
+body.dark-theme p,
+body.dark-theme span:not(.badge) {
+  color: #cbd5e1;
+}
+
+body.dark-theme .text-muted {
+  color: #94a3b8 !important;
+}
+
+body.dark-theme .text-secondary {
+  color: #cbd5e1 !important;
+}
+
+body.dark-theme .bg-white,
+body.dark-theme .card,
+body.dark-theme .modal-content {
+  background-color: #1e293b !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+
+body.dark-theme .border,
+body.dark-theme .border-bottom,
+body.dark-theme .border-top,
+body.dark-theme .border-start,
+body.dark-theme .border-end {
+  border-color: #334155 !important;
+}
+
+body.dark-theme .form-control {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: #475569 !important;
+}
+
+body.dark-theme .form-control:focus {
+  border-color: #00d2ff !important;
+  box-shadow: 0 0 0 0.25rem rgba(0, 210, 255, 0.25) !important;
+}
+
+body.dark-theme .footer,
+body.dark-theme footer {
+  background-color: #0b1120 !important;
+  border-top-color: #334155 !important;
+}
+
+body.dark-theme .footer-link {
+  color: #94a3b8 !important;
+}
+
+body.dark-theme .footer-link:hover {
+  color: #00d2ff !important;
+}
+
+body.dark-theme a:not(.btn):not(.nav-link):not(.navbar-brand) {
+  color: #38bdf8;
+}
+
+body.dark-theme .shadow-sm {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
+}
+
+body.dark-theme .shadow {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.4) !important;
+}

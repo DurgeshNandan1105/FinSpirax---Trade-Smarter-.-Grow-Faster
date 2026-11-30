@@ -5,6 +5,9 @@ import { ToastContainer, toast } from "react-toastify";
 
 const Login = () => {
   const navigate = useNavigate();
+  const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+
   const [inputValue, setInputValue] = useState({
     email: "",
     password: "",
@@ -31,6 +34,7 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
     try {
       const { data } = await axios.post(
         "http://localhost:3002/login",
@@ -39,17 +43,24 @@ const Login = () => {
         },
         { withCredentials: true }
       );
-      const { success, message } = data;
+      const { success, message, user } = data;
       if (success) {
+        if (user && user.username) {
+          localStorage.setItem("username", user.username);
+          localStorage.setItem("userEmail", user.email || "");
+        }
         handleSuccess(message);
         setTimeout(() => {
-          navigate("/");
+          window.location.href = window.location.origin + "/";
         }, 1000);
       } else {
         handleError(message);
       }
     } catch (error) {
-      console.log(error);
+      console.error(error);
+      handleError(error.response?.data?.message || "Login failed");
+    } finally {
+      setLoading(false);
     }
     setInputValue({
       email: "",
@@ -58,7 +69,10 @@ const Login = () => {
   };
 
   return (
-    <div className="container mt-5 mb-5 d-flex justify-content-center align-items-center" style={{ minHeight: "80vh" }}>
+    <div
+      className="container mt-5 mb-5 d-flex justify-content-center align-items-center"
+      style={{ minHeight: "80vh" }}
+    >
       <div
         className="p-5 shadow rounded bg-white w-100"
         style={{ maxWidth: "450px" }}
@@ -70,40 +84,66 @@ const Login = () => {
         <form onSubmit={handleSubmit}>
           <div className="mb-3 text-start">
             <label htmlFor="email" className="form-label text-secondary fs-6">
-              Email
+              Email or Username
             </label>
             <input
-              type="email"
+              type="text"
               name="email"
               value={email}
               onChange={handleOnChange}
               className="form-control border-0 border-bottom rounded-0 fst-italic shadow-none"
-              placeholder="Enter your email"
+              placeholder="Enter your email or username"
               required
+              disabled={loading}
             />
           </div>
 
           <div className="mb-4 text-start">
-            <label htmlFor="password" className="form-label text-secondary fs-6">
+            <label
+              htmlFor="password"
+              className="form-label text-secondary fs-6 mb-1"
+            >
               Password
             </label>
-            <input
-              type="password"
-              name="password"
-              value={password}
-              onChange={handleOnChange}
-              className="form-control border-0 border-bottom rounded-0 fst-italic shadow-none"
-              placeholder="Enter your password"
-              required
-            />
+            <div className="input-group border-bottom">
+              <input
+                type={showPassword ? "text" : "password"}
+                name="password"
+                value={password}
+                onChange={handleOnChange}
+                className="form-control border-0 rounded-0 fst-italic shadow-none px-0"
+                placeholder="Enter your password"
+                required
+                disabled={loading}
+              />
+              <button
+                type="button"
+                className="btn btn-link text-secondary text-decoration-none shadow-none px-2"
+                onClick={() => setShowPassword(!showPassword)}
+                title={showPassword ? "Hide password" : "Show password"}
+              >
+                <i
+                  className={
+                    showPassword ? "fa-solid fa-eye-slash" : "fa-solid fa-eye"
+                  }
+                ></i>
+              </button>
+            </div>
           </div>
 
           <button
             type="submit"
+            disabled={loading}
             className="btn w-100 text-white py-2 mb-4 fw-semibold"
             style={{ backgroundColor: "#00d2ff", border: "none" }}
           >
-            Submit
+            {loading ? (
+              <span>
+                <i className="fa-solid fa-spinner fa-spin me-2"></i> Logging in...
+              </span>
+            ) : (
+              "Submit"
+            )}
           </button>
 
           <div className="text-muted text-center fs-6">
