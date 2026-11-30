@@ -474,6 +474,7 @@ const FinoraChatbot = () => {
                       />
                     )}
                     <div
+                      className={isUser ? "finora-user-message" : "finora-chat-message"}
                       style={{
                         padding: "12px 14px",
                         borderRadius: isUser ? "16px 16px 4px 16px" : "16px 16px 16px 4px",

@@ -254,3 +254,29 @@ body.dark-theme .shadow-sm {
 body.dark-theme .shadow {
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.4) !important;
 }
+
+/* Ensure Finora chatbot text is crystal-clear and readable in both light and dark themes */
+body.dark-theme .finora-chat-message h1,
+body.dark-theme .finora-chat-message h2,
+body.dark-theme .finora-chat-message h3,
+body.dark-theme .finora-chat-message h4,
+body.dark-theme .finora-chat-message h5,
+body.dark-theme .finora-chat-message h6,
+.finora-chat-message h5,
+.finora-chat-message h6 {
+  color: #0369a1 !important;
+}
+
+body.dark-theme .finora-chat-message p,
+body.dark-theme .finora-chat-message span:not(.badge),
+body.dark-theme .finora-chat-message div,
+body.dark-theme .finora-chat-message strong,
+.finora-chat-message p,
+.finora-chat-message strong {
+  color: #1e293b !important;
+}
+
+body.dark-theme .finora-user-message *,
+.finora-user-message * {
+  color: #ffffff !important;
+}
