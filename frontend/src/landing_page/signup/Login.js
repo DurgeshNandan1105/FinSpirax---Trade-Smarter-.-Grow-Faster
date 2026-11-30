@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
+import { API_BASE_URL } from "../../apiConfig";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -37,7 +38,7 @@ const Login = () => {
     setLoading(true);
     try {
       const { data } = await axios.post(
-        "http://localhost:3002/login",
+        `${API_BASE_URL}/login`,
         {
           ...inputValue,
         },
@@ -51,7 +52,7 @@ const Login = () => {
         }
         handleSuccess(message);
         setTimeout(() => {
-          window.location.href = window.location.origin + "/";
+          navigate("/dashboard");
         }, 1000);
       } else {
         handleError(message);

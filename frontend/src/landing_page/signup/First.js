@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
+import { API_BASE_URL } from "../../apiConfig";
 import { ToastContainer, toast } from "react-toastify";
 
 function First() {
@@ -55,7 +56,7 @@ function First() {
 
     try {
       const { data } = await axios.post(
-        "http://localhost:3002/send-signup-otp",
+        `${API_BASE_URL}/send-signup-otp`,
         {
           email,
           username,
@@ -114,7 +115,7 @@ function First() {
 
     try {
       const { data } = await axios.post(
-        "http://localhost:3002/verify-signup-otp",
+        `${API_BASE_URL}/verify-signup-otp`,
         {
           email,
           username,
@@ -161,7 +162,7 @@ function First() {
     setLoading(true);
     try {
       const { data } = await axios.post(
-        "http://localhost:3002/resend-otp",
+        `${API_BASE_URL}/resend-otp`,
         { email },
         { headers: { "Content-Type": "application/json" } }
       );

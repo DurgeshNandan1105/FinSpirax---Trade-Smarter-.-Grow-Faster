@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import axios from "axios";
+import { API_BASE_URL } from "../apiConfig";
 
 const QUICK_QUESTIONS = [
   "🎓 What is Finspirax Academy?",
@@ -62,7 +63,7 @@ const FinoraChatbot = () => {
     try {
       // Backend Finora Chat endpoint
       const { data } = await axios.post(
-        "http://localhost:3002/api/finora/chat",
+        `${API_BASE_URL}/api/finora/chat`,
         {
           message: userMsg.text,
           history: messages.slice(-4),

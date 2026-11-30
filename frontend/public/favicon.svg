@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="finGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="100%" stop-color="#16a34a"/>
+    </linearGradient>
+    <linearGradient id="finBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="finArc" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Dark charcoal container for crisp contrast on light/dark browser tabs -->
+  <rect width="64" height="64" rx="14" fill="#090e17"/>
+
+  <!-- Stylized F with green gradient -->
+  <path d="M15 15 H43 C44.2 15 44.8 16 44.2 17.2 L40 23.5 C39.5 24.2 38.8 24.5 38 24.5 H25 V30.5 H35.5 C36.5 30.5 37 31.2 36.5 32.2 L33 37 C32.5 37.5 31.8 37.8 31 37.8 H25 V50 C25 51 24.2 51.5 23 51.5 H17 C15.8 51.5 15 51 15 50 Z" fill="url(#finGreen)"/>
+
+  <!-- Rising Bar Chart Columns -->
+  <rect x="27" y="40" width="5.5" height="11.5" rx="1.5" fill="url(#finBlue)"/>
+  <rect x="35" y="33" width="5.5" height="18.5" rx="1.5" fill="url(#finBlue)"/>
+  <rect x="43" y="26" width="5.5" height="25.5" rx="1.5" fill="url(#finBlue)"/>
+
+  <!-- Arrow pointing up-right -->
+  <path d="M42 13 L53 13 L53 24 L48 19 L38 29 L34 25 L44 15 Z" fill="url(#finGreen)"/>
+
+  <!-- Swoosh base arc -->
+  <path d="M12 43 C 12 53, 29 56, 46 47" stroke="url(#finArc)" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+</svg>

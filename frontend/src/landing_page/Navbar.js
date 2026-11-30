@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
+import { API_BASE_URL } from "../apiConfig";
 
 function Navbar() {
   const [user, setUser] = useState(null);
@@ -51,7 +52,7 @@ function Navbar() {
     const verifyUser = async () => {
       try {
         const { data } = await axios.post(
-          "http://localhost:3002/",
+          `${API_BASE_URL}/`,
           {},
           { withCredentials: true }
         );
@@ -78,7 +79,7 @@ function Navbar() {
   const handleLogout = async () => {
     try {
       await axios.post(
-        "http://localhost:3002/logout",
+        `${API_BASE_URL}/logout`,
         {},
         { withCredentials: true }
       );
@@ -94,14 +95,10 @@ function Navbar() {
 
   const handleDashboardClick = (e) => {
     e.preventDefault();
-    const currentPort = window.location.port;
-    const targetPort = currentPort === "3000" ? "3001" : "3000";
-    const targetUrl = `${window.location.protocol}//${window.location.hostname}:${targetPort}`;
-
     if (!user && !localStorage.getItem("username")) {
       navigate("/signup");
     } else {
-      window.location.href = targetUrl;
+      navigate("/dashboard");
     }
   };
 
@@ -110,7 +107,7 @@ function Navbar() {
     if (!user && !localStorage.getItem("username")) {
       navigate("/signup");
     } else {
-      window.open("http://localhost:5173", "_blank");
+      navigate("/academy");
     }
   };
 

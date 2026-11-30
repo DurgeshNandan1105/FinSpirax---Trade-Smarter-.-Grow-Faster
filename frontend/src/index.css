@@ -12,8 +12,8 @@ code {
     source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
 }
 
-.nav-link {
-  margin-left: 40px;
+.navbar-nav .nav-link {
+  margin-left: 14px;
 }
 
 .footer-link {
