@@ -121,6 +121,7 @@ const Login = () => {
               <button
                 type="button"
                 className="btn btn-link text-secondary text-decoration-none shadow-none px-2"
+                style={{ background: "transparent", border: "none" }}
                 onClick={() => setShowPassword(!showPassword)}
                 title={showPassword ? "Hide password" : "Show password"}
               >

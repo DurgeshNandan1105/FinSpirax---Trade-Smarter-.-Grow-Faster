@@ -438,7 +438,8 @@ function Navbar() {
             ) : (
               <li className="nav-item ms-lg-2">
                 <Link
-                  className="btn btn-sm text-secondary fw-semibold"
+                  className={`nav-link fw-semibold ${theme === "dark" ? "text-light" : "text-secondary"}`}
+                  style={{ background: "transparent", border: "none" }}
                   to="/login"
                 >
                   Login

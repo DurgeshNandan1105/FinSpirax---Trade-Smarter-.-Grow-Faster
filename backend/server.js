@@ -37,6 +37,13 @@ app.use(bodyParser.json());
 app.use(express.json());
 app.use(cookieParser());
 
+// Normalize any duplicate slashes (e.g. //login or //api/finora/chat -> /login or /api/finora/chat)
+app.use((req, res, next) => {
+  if (req.url && req.url.includes("//")) {
+    req.url = req.url.replace(/\/{2,}/g, "/");
+  }
+  next();
+});
 
 app.use("/", authRoute);
 app.use("/api/finora", require("./Routes/FinoraRoute"));

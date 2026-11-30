@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { useCookies } from "react-cookie";
 import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
+import { API_BASE_URL } from "../../apiConfig";
 
 const Home = () => {
   const navigate = useNavigate();
@@ -18,7 +19,7 @@ const Home = () => {
       }
       try {
         const { data } = await axios.post(
-          "http://localhost:3002",
+          `${API_BASE_URL}/`,
           {},
           { withCredentials: true }
         );
@@ -27,7 +28,7 @@ const Home = () => {
           setUsername(user);
           localStorage.setItem("username", user);
           // Seamlessly redirect to the trading terminal
-          window.location.href = "http://localhost:3001";
+          navigate("/dashboard");
         } else {
           removeCookie("token");
           navigate("/login");

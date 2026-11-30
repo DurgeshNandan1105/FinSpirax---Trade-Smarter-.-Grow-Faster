@@ -139,11 +139,11 @@ code {
 }
 
 /* sudo selectors */
-.btn-blue:hover {
+.dashboard-container .btn-blue:hover {
   background: #74a7fa;
 }
 
-.btn-green:hover {
+.dashboard-container .btn-green:hover {
   background: #7bdd7f;
 }
 
@@ -364,7 +364,7 @@ hr {
   font-weight: 300;
 }
 
-.btn {
+.no-orders .btn {
   text-decoration: none;
   background: rgb(77, 77, 248);
   padding: 10px 20px;
@@ -373,7 +373,7 @@ hr {
   margin-top: 2%;
 }
 
-.btn:hover {
+.no-orders .btn:hover {
   background: rgb(110, 110, 253);
 }
 
