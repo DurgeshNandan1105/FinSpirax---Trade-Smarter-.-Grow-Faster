@@ -6,9 +6,7 @@ import RightSection from "./RightSection";
 import Universe from "./Universe";
 
 function ProductPage() {
-  const currentPort = window.location.port;
-  const targetPort = currentPort === "3000" ? "3001" : "3000";
-  const dashboardBase = `${window.location.protocol}//${window.location.hostname}:${targetPort}`;
+  const dashboardBase = "/dashboard";
 
   return (
     <>
@@ -50,8 +48,8 @@ function ProductPage() {
         imageURL="media/images/academy.png"
         productName="Finspirax Academy – Stock Market Learning"
         productDescription="Learn stock market fundamentals, investing strategies, technical analysis, and risk management through simple lessons and practical examples. Build your financial knowledge at your own pace and make more informed investment decisions."
-        tryDemo="http://localhost:5173"
-        learnMore="http://localhost:5173"
+        tryDemo="/academy"
+        learnMore="/academy"
         googlePlay="#academy-mobile"
         appStore="#academy-ios"
       />

@@ -43,7 +43,7 @@ const Home = () => {
   }, [cookies, navigate, removeCookie]);
 
   const handleLaunchDashboard = () => {
-    window.location.href = "http://localhost:3001";
+    navigate("/dashboard");
   };
 
   const Logout = () => {

@@ -36,7 +36,7 @@ function Stats() {
             <a href="/product" className="mx-5" style={{ textDecoration: "none" }}>
               Explore our products <i className="fa-solid fa-arrow-right-long"></i>
             </a>
-            <a href="http://localhost:3000" style={{ textDecoration: "none" }}>
+            <a href="/dashboard" style={{ textDecoration: "none" }}>
               Try Kite demo <i className="fa-solid fa-arrow-right-long"></i>
             </a>
           </div>

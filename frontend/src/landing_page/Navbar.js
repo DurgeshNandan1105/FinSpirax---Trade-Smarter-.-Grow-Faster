@@ -104,11 +104,7 @@ function Navbar() {
 
   const handleAcademyClick = (e) => {
     e.preventDefault();
-    if (!user && !localStorage.getItem("username")) {
-      navigate("/signup");
-    } else {
-      navigate("/academy");
-    }
+    navigate("/academy");
   };
 
   const initials = user ? user.substring(0, 2).toUpperCase() : "DU";
@@ -196,7 +192,7 @@ function Navbar() {
                 onClick={handleAcademyClick}
                 className={`nav-link ${theme === "dark" ? "text-light" : "text-secondary"}`}
                 style={{ cursor: "pointer" }}
-                title={user ? "Open Finspirax Academy" : "Sign in to access Academy"}
+                title="Open Finspirax Academy"
               >
                 Finspirax Academy
               </a>

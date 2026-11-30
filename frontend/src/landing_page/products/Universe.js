@@ -3,9 +3,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 function Universe() {
-  const currentPort = window.location.port;
-  const targetPort = currentPort === "3000" ? "3001" : "3000";
-  const dashboardApps = `${window.location.protocol}//${window.location.hostname}:${targetPort}/apps`;
+  const dashboardApps = "/dashboard/apps";
 
   return (
     <div className="container mt-8">
