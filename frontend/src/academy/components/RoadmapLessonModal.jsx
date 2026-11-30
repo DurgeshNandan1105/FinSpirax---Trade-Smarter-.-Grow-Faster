@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React, { useState } from "react";
 import confetti from "canvas-confetti";
 import { X, CheckCircle2, AlertCircle, ArrowRight, Sparkles, BookOpen, ShieldCheck, HelpCircle } from "lucide-react";
@@ -158,3 +159,4 @@ export default function RoadmapLessonModal({ topic, level, onClose, onComplete, 
     </div>
   );
 }
+

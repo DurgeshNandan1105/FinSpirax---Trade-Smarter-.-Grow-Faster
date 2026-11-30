@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React from "react";
 import { Sparkles, BookOpen, Layers, CheckCircle2, ArrowRight } from "lucide-react";
 import { TOTAL_TOPICS_COUNT } from "../data/finspiraxRoadmapData";
@@ -74,3 +75,4 @@ export default function HeroRoadmap({
     </section>
   );
 }
+

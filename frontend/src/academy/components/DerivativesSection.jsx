@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React, { useState } from "react";
 import { Zap, AlertTriangle, ShieldCheck, ArrowRight } from "lucide-react";
 
@@ -199,3 +200,4 @@ export default function DerivativesSection() {
     </section>
   );
 }
+

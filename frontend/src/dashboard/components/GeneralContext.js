@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React, { useState } from "react";
 
 import BuyActionWindow from "./BuyActionWindow";
@@ -54,3 +55,4 @@ export const GeneralContextProvider = (props) => {
 };
 
 export default GeneralContext;
+

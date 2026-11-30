@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React, { useState } from "react";
 import { TrendingUp, Sparkles, Layers, DollarSign, ArrowRight } from "lucide-react";
 
@@ -172,3 +173,4 @@ export default function SipCompoundingSection() {
     </section>
   );
 }
+

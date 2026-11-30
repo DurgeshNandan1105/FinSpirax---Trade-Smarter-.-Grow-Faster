@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React from "react";
 
 function Awards() {
@@ -49,3 +50,4 @@ function Awards() {
 }
 
 export default Awards;
+

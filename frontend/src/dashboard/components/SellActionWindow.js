@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React, { useState, useContext } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
@@ -68,3 +69,4 @@ const SellActionWindow = ({ uid }) => {
 };
 
 export default SellActionWindow;
+

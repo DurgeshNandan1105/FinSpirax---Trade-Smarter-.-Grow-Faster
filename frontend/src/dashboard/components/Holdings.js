@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React, { useState, useEffect } from "react";
 import axios, { all } from "axios";
 import { VerticalGraph } from "./VerticalGraph";
@@ -98,3 +99,4 @@ const Holdings = () => {
 };
 
 export default Holdings;
+

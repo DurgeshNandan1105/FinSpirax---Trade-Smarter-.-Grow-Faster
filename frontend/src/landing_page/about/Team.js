@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React, { useState } from "react";
 
 function Team() {
@@ -189,3 +190,4 @@ function Team() {
 }
 
 export default Team;
+

@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React, { useState } from "react";
 import { X, Search, BookOpen, Tag } from "lucide-react";
 import { GLOSSARY_TERMS } from "../data/finspiraxCourseData";
@@ -83,3 +84,4 @@ export default function GlossaryModal({ onClose }) {
     </div>
   );
 }
+

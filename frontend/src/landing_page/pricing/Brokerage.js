@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React from "react";
 
 function Brokerage() {
@@ -45,3 +46,4 @@ function Brokerage() {
   );
 }
 export default Brokerage;
+

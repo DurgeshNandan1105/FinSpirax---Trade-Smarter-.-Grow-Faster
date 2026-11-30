@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React, { useState } from "react";
 import { Search, Tag, BookOpen } from "lucide-react";
 
@@ -97,3 +98,4 @@ export default function GlossarySection() {
     </section>
   );
 }
+

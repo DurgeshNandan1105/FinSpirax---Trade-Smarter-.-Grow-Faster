@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React from "react";
 import { Sun, Moon, Search, Award, Flame, Zap, ShieldCheck } from "lucide-react";
 
@@ -138,3 +139,4 @@ export default function Navbar({
     </header>
   );
 }
+

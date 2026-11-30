@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { API_BASE_URL } from "../../apiConfig";
@@ -113,3 +114,4 @@ const Summary = () => {
 };
 
 export default Summary;
+

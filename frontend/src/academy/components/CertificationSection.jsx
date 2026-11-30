@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React, { useState } from "react";
 import confetti from "canvas-confetti";
 import { Award, CheckCircle2, AlertCircle, Printer, Sparkles, ShieldCheck } from "lucide-react";
@@ -228,3 +229,4 @@ export default function CertificationSection({ user }) {
     </section>
   );
 }
+

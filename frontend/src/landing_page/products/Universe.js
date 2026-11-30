@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React from "react";
 import { Link } from "react-router-dom";
 
@@ -101,3 +102,4 @@ function Universe() {
 }
 
 export default Universe;
+

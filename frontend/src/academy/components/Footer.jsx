@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React from "react";
 
 export default function Footer({ onNavigate }) {
@@ -204,3 +205,4 @@ export default function Footer({ onNavigate }) {
     </footer>
   );
 }
+

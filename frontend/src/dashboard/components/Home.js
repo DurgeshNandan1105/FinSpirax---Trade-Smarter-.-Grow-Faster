@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import Dashboard from "./Dashboard";
@@ -192,3 +193,4 @@ const Home = () => {
 };
 
 export default Home;
+

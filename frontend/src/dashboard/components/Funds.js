@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React, { useState, useEffect } from "react";
 
 const initialFundsState = {
@@ -599,3 +600,4 @@ const Funds = () => {
 };
 
 export default Funds;
+

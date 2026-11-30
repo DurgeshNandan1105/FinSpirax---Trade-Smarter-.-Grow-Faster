@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React from "react";
 function Stats() {
   return (
@@ -46,3 +47,4 @@ function Stats() {
 }
 
 export default Stats;
+

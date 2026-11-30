@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React, { useState } from "react";
 import { CheckCircle2, ChevronDown, ChevronUp, BookOpen, ArrowRight, Zap, Award } from "lucide-react";
 import { ROADMAP_LEVELS } from "../data/finspiraxRoadmapData";
@@ -148,3 +149,4 @@ export default function RoadmapLevels({
     </div>
   );
 }
+

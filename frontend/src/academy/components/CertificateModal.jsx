@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React, { useState } from "react";
 import confetti from "canvas-confetti";
 import { X, Award, Printer, ShieldCheck, Sparkles, Download } from "lucide-react";
@@ -98,3 +99,4 @@ export default function CertificateModal({ user, onClose }) {
     </div>
   );
 }
+

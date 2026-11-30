@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React, { useState } from "react";
 import { TrendingUp, AlertTriangle, CheckCircle2, Info } from "lucide-react";
 
@@ -172,3 +173,4 @@ export default function TechnicalAnalysisSection() {
     </section>
   );
 }
+

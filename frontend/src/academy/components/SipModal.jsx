@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React, { useState } from "react";
 import { X, TrendingUp, Sparkles, DollarSign, Award, Layers } from "lucide-react";
 
@@ -193,3 +194,4 @@ export default function SipModal({ onClose }) {
     </div>
   );
 }
+

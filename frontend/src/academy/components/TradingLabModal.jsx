@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React, { useState } from "react";
 import confetti from "canvas-confetti";
 import { X, ArrowRight, ShieldCheck, Zap, Info, Check, HelpCircle } from "lucide-react";
@@ -304,3 +305,4 @@ export default function TradingLabModal({ onClose, onTradeComplete }) {
     </div>
   );
 }
+

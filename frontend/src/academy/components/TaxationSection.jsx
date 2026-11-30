@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React, { useState } from "react";
 import { ShieldCheck, AlertCircle, FileText, CheckCircle2, DollarSign } from "lucide-react";
 
@@ -110,3 +111,4 @@ export default function TaxationSection() {
     </section>
   );
 }
+

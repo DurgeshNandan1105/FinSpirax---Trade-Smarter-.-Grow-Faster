@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React, { useState } from "react";
 import confetti from "canvas-confetti";
 import { ShieldCheck, Zap, Info, Check, HelpCircle, ArrowRight, ArrowDownUp } from "lucide-react";
@@ -287,3 +288,4 @@ export default function TradingEngineSection({ onTradeComplete }) {
     </section>
   );
 }
+

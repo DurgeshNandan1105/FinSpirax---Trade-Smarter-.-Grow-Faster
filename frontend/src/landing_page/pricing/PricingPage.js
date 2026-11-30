@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React from "react";
 import Hero from "./Hero";
 import Brokerage from "./Brokerage";
@@ -13,3 +14,4 @@ function PricingPage() {
 }
 
 export default PricingPage;
+

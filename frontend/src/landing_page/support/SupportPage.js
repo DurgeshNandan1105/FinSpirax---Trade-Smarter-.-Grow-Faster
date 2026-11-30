@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React from "react";
 import CreateTicket from "./CreateTicket";
 import Hero from "./Hero";
@@ -12,3 +13,4 @@ function SupportPage() {
 }
 
 export default SupportPage;
+

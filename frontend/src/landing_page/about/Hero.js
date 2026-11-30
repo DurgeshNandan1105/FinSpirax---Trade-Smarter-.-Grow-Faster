@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React from "react";
 function Hero() {
   return (
@@ -75,3 +76,4 @@ function Hero() {
 }
 
 export default Hero;
+

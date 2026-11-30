@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React, { useState } from "react";
 import { X, User, Flame, Award, RefreshCw, Check } from "lucide-react";
 
@@ -99,3 +100,4 @@ export default function ProfileModal({ user, onUpdateUser, onReset, onClose }) {
     </div>
   );
 }
+

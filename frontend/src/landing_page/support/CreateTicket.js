@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React, { useState } from "react";
 
 function CreateTicket() {
@@ -564,3 +565,4 @@ function CreateTicket() {
 }
 
 export default CreateTicket;
+

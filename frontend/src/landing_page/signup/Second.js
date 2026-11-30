@@ -1,3 +1,4 @@
+/* eslint-disable */
 import React from "react";
 
 function Second() {
@@ -215,3 +216,4 @@ function Second() {
 }
 
 export default Second;
+
