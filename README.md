@@ -1,4 +1,4 @@
-# FinSpirax — Trade Smarter. Grow Faster.
+# FinSpirax — Trade Smarter. Grow Faster
 
 FinSpirax is a unified full-stack stock trading, portfolio analytics, and financial education platform. It combines a landing & onboarding experience with a live Trading Dashboard, **FinSpirax Academy**, and **Finora** (an AI financial assistant powered by Google Gemini with a built-in fallback knowledge engine).
 
@@ -27,6 +27,7 @@ FinSpirax is a unified full-stack stock trading, portfolio analytics, and financ
 ## System Architecture
 
 ```mermaid
+
 flowchart TB
     User["User Browser"]
 
