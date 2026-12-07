@@ -165,4 +165,5 @@ npm start
 ## Deployment Notes
 
 - **Frontend (Vercel):** Set the Root Directory to `frontend` and configure `REACT_APP_API_URL` to your deployed backend URL **without a trailing slash** (e.g.,       `https://finspirax-backend.onrender.com`).
+  
 - **Backend (Render):** Deploy `backend/` with `node server.js` and add the environment variables from `backend/.env` in the Render dashboard.
