@@ -4,6 +4,7 @@ import axios from "axios";
 import Dashboard from "./Dashboard";
 import TopBar from "./TopBar";
 import FinoraChatbot from "./FinoraChatbot";
+import { MarketProvider } from "./MarketContext";
 import { API_BASE_URL } from "../../apiConfig";
 
 const Home = () => {
@@ -184,11 +185,11 @@ const Home = () => {
   }
 
   return (
-    <>
+    <MarketProvider>
       <TopBar />
       <Dashboard />
       <FinoraChatbot />
-    </>
+    </MarketProvider>
   );
 };
 

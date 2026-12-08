@@ -5,10 +5,12 @@ import axios from "axios";
 import GeneralContext from "./GeneralContext";
 import "./BuyActionWindow.css";
 import { API_BASE_URL } from "../../apiConfig";
+import { useMarket } from "./MarketContext";
 
 const SellActionWindow = ({ uid }) => {
+  const { quotes } = useMarket();
   const [stockQuantity, setStockQuantity] = useState(1);
-  const [stockPrice, setStockPrice] = useState(0.0);
+  const [stockPrice, setStockPrice] = useState(quotes[uid]?.price ?? 0.0);
   const generalContext = useContext(GeneralContext);
 
   const handleSellClick = () => {

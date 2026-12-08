@@ -16,16 +16,36 @@ import {
 
 import { watchlist } from "../data/data";
 import { DoughnutChart } from "./DoughnoutChart";
-
-const labels = watchlist.map((subArray) => subArray["name"]);
+import { useMarket } from "./MarketContext";
 
 const WatchList = () => {
+  const { quotes, tickDirections, source } = useMarket();
+  const [searchTerm, setSearchTerm] = useState("");
+
+  const liveWatchlist = watchlist.map((stock) => {
+    const live = quotes[stock.name];
+    return live
+      ? {
+          ...stock,
+          price: live.price,
+          percent: live.percent,
+          isDown: live.isDown,
+        }
+      : stock;
+  });
+
+  const filteredWatchlist = liveWatchlist.filter((stock) =>
+    stock.name.toLowerCase().includes(searchTerm.trim().toLowerCase())
+  );
+
+  const labels = filteredWatchlist.map((subArray) => subArray["name"]);
+
   const data = {
     labels,
     datasets: [
       {
         label: "Price",
-        data: watchlist.map((stock) => stock.price),
+        data: filteredWatchlist.map((stock) => stock.price),
         backgroundColor: [
           "rgba(255, 99, 132, 0.5)",
           "rgba(54, 162, 235, 0.5)",
@@ -56,13 +76,25 @@ const WatchList = () => {
           id="search"
           placeholder="Search eg:infy, bse, nifty fut weekly, gold mcx"
           className="search"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
         />
-        <span className="counts"> {watchlist.length} / 50</span>
+        <span className="live-badge" title={`Feed source: ${source}`}>
+          <span className="live-dot" />
+          LIVE ({source === "simulated" ? "SIM" : source.toUpperCase()})
+        </span>
+        <span className="counts"> {filteredWatchlist.length} / 50</span>
       </div>
 
       <ul className="list">
-        {watchlist.map((stock, index) => {
-          return <WatchListItem stock={stock} key={index} />;
+        {filteredWatchlist.map((stock) => {
+          return (
+            <WatchListItem
+              stock={stock}
+              tickDir={tickDirections[stock.name]}
+              key={stock.name}
+            />
+          );
         })}
       </ul>
 
@@ -73,7 +105,7 @@ const WatchList = () => {
 
 export default WatchList;
 
-const WatchListItem = ({ stock }) => {
+const WatchListItem = ({ stock, tickDir }) => {
   const [showWatchlistActions, setShowWatchlistActions] = useState(false);
 
   const handleMouseEnter = (e) => {
@@ -85,17 +117,23 @@ const WatchListItem = ({ stock }) => {
   };
 
   return (
-    <li onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
+    <li
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      className={tickDir ? `tick-${tickDir}` : ""}
+    >
       <div className="item">
         <p className={stock.isDown ? "down" : "up"}>{stock.name}</p>
         <div className="itemInfo">
-          <span className="percent">{stock.percent}</span>
+          <span className={`percent ${stock.isDown ? "down" : "up"}`}>{stock.percent}</span>
           {stock.isDown ? (
             <KeyboardArrowDown className="down" />
           ) : (
-            <KeyboardArrowUp className="down" />
+            <KeyboardArrowUp className="up" />
           )}
-          <span className="price">{stock.price}</span>
+          <span className={`price ${stock.isDown ? "down" : "up"}`}>
+            {Number(stock.price).toFixed(2)}
+          </span>
         </div>
       </div>
       {showWatchlistActions && <WatchListActions uid={stock.name} />}

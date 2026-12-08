@@ -2,17 +2,18 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { API_BASE_URL } from "../../apiConfig";
+import { useMarket } from "./MarketContext";
+import { holdings as defaultHoldings } from "../data/data";
 
 const Summary = () => {
+  const { quotes } = useMarket();
   const [username, setUsername] = useState(localStorage.getItem("username") || "Trader");
   const [funds, setFunds] = useState({
     availableMargin: 25420.50,
     usedMargin: 3757.30,
     openingBalance: 20000.00,
   });
-  const [holdingsCount, setHoldingsCount] = useState(13);
-  const [totalInvestment, setTotalInvestment] = useState(29875.55);
-  const [currentValue, setCurrentValue] = useState(31428.95);
+  const [rawHoldings, setRawHoldings] = useState(defaultHoldings);
 
   useEffect(() => {
     // 1. Load User
@@ -28,26 +29,25 @@ const Summary = () => {
       } catch (e) {}
     }
 
-    // 3. Load live holdings count from backend
+    // 3. Load live holdings from backend
     axios
       .get(`${API_BASE_URL}/allHoldings`)
       .then((res) => {
         if (res.data && res.data.length > 0) {
-          setHoldingsCount(res.data.length);
-          let inv = 0;
-          let cur = 0;
-          res.data.forEach((stock) => {
-            inv += stock.avg * stock.qty;
-            cur += stock.price * stock.qty;
-          });
-          setTotalInvestment(inv);
-          setCurrentValue(cur);
+          setRawHoldings(res.data);
         }
       })
       .catch((err) => {
         // use fallback initial values
       });
   }, []);
+
+  const holdingsCount = rawHoldings.length;
+  const totalInvestment = rawHoldings.reduce((acc, s) => acc + s.avg * s.qty, 0);
+  const currentValue = rawHoldings.reduce(
+    (acc, s) => acc + (quotes[s.name]?.price ?? s.price) * s.qty,
+    0
+  );
 
   const pnl = currentValue - totalInvestment;
   const pnlPercent = totalInvestment > 0 ? ((pnl / totalInvestment) * 100).toFixed(2) : "0.00";

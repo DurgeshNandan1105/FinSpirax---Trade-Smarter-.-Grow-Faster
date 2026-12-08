@@ -47,6 +47,7 @@ app.use((req, res, next) => {
 
 app.use("/", authRoute);
 app.use("/api/finora", require("./Routes/FinoraRoute"));
+app.use("/api/market", require("./Routes/MarketRoute"));
 
 app.get("/allHoldings", async (req, res) => {
   try {
@@ -124,6 +125,7 @@ require("dotenv").config({ path: path.resolve(__dirname, ".env") });
 // app.use(express.json());
 // app.use("/", authRoute);
 app.use("/api/finora", require("./Routes/FinoraRoute"));
+app.use("/api/market", require("./Routes/MarketRoute"));
 
 // // for dummies data
 // // app.get("/addHoldings", async (req, res) => {

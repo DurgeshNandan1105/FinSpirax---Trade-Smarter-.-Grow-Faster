@@ -898,3 +898,51 @@ body.dark-theme .profile-dropdown {
   border-color: #334155 !important;
   color: #f1f5f9 !important;
 }
+
+
+/* Live Market Tick Animations & Indicator */
+@keyframes tickFlashUp {
+  0% { background-color: rgba(34, 197, 94, 0.22); }
+  100% { background-color: transparent; }
+}
+
+@keyframes tickFlashDown {
+  0% { background-color: rgba(239, 68, 68, 0.22); }
+  100% { background-color: transparent; }
+}
+
+.tick-up {
+  animation: tickFlashUp 1.1s ease-out;
+}
+
+.tick-down {
+  animation: tickFlashDown 1.1s ease-out;
+}
+
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #16a34a;
+  background-color: rgba(22, 163, 74, 0.1);
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-right: 6px;
+  white-space: nowrap;
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #16a34a;
+  display: inline-block;
+  animation: livePulse 1.5s infinite;
+}
+
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
