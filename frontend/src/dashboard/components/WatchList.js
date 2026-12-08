@@ -165,11 +165,13 @@ const WatchList = () => {
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
-        <span className="live-badge" title={`Feed source: ${source}`}>
-          <span className="live-dot" />
-          LIVE ({source === "simulated" ? "SIM" : source.toUpperCase()})
+        <span className="watchlist-meta">
+          <span className="live-badge" title={`Feed source: ${source}`}>
+            <span className="live-dot" />
+            LIVE ({source === "simulated" ? "SIM" : source.toUpperCase()})
+          </span>
+          <span className="counts">{filteredWatchlist.length} / 50</span>
         </span>
-        <span className="counts"> {filteredWatchlist.length} / 50</span>
       </div>
 
       {searchTerm.trim() && (

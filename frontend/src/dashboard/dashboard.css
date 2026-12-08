@@ -661,9 +661,17 @@ hr {
   border-bottom: 0.8px solid rgb(235, 234, 234);
 }
 
-.counts {
+.watchlist-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   flex-shrink: 0;
-  padding-right: 14px;
+  padding-right: 12px;
+}
+
+.counts {
+  position: static !important;
+  flex-shrink: 0;
   font-size: 0.85rem;
   font-weight: 400;
   color: rgb(177, 177, 177);
