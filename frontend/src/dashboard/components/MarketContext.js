@@ -10,6 +10,7 @@ const MarketContext = createContext({
   source: "simulated",
   lastUpdated: null,
   refreshQuotes: () => {},
+  addQuoteSymbol: () => {},
 });
 
 function buildInitialQuotes() {
@@ -59,10 +60,20 @@ export const MarketProvider = ({ children }) => {
   const [tickDirections, setTickDirections] = useState({});
   const [source, setSource] = useState("simulated");
   const [lastUpdated, setLastUpdated] = useState(new Date());
-
-  const fetchLiveQuotes = useCallback(async () => {
+  const [extraSymbols, setExtraSymbols] = useState(() => {
     try {
-      const { data } = await axios.get(`${API_BASE_URL}/api/market/quotes`, {
+      const saved = localStorage.getItem("finspirax_custom_watchlist");
+      return saved ? JSON.parse(saved).map((s) => s.name) : [];
+    } catch (_) {
+      return [];
+    }
+  });
+
+  const fetchLiveQuotes = useCallback(async (symbolsOverride) => {
+    try {
+      const syms = symbolsOverride || extraSymbols;
+      const queryParam = syms && syms.length > 0 ? `?symbols=${encodeURIComponent(syms.join(","))}` : "";
+      const { data } = await axios.get(`${API_BASE_URL}/api/market/quotes${queryParam}`, {
         timeout: 6000,
       });
 
@@ -82,7 +93,33 @@ export const MarketProvider = ({ children }) => {
     } catch (_) {
       // Backend offline or timeout: continue with live simulated ticks
     }
-  }, []);
+  }, [extraSymbols]);
+
+  const addQuoteSymbol = useCallback((symbol, initialPrice) => {
+    const cleanSym = String(symbol || "").trim().toUpperCase();
+    if (!cleanSym) return;
+
+    setQuotes((prev) => {
+      if (prev[cleanSym]) return prev;
+      const base = Number(initialPrice) > 0 ? Number(initialPrice) : 100.0;
+      return {
+        ...prev,
+        [cleanSym]: {
+          price: Number(base.toFixed(2)),
+          prevClose: Number(base.toFixed(2)),
+          change: 0,
+          percent: "+0.00%",
+          isDown: false,
+        },
+      };
+    });
+
+    setExtraSymbols((prev) => {
+      const updated = prev.includes(cleanSym) ? prev : [...prev, cleanSym];
+      fetchLiveQuotes(updated);
+      return updated;
+    });
+  }, [fetchLiveQuotes]);
 
   // Poll backend free-API quotes every 25 seconds
   useEffect(() => {
@@ -142,6 +179,7 @@ export const MarketProvider = ({ children }) => {
         source,
         lastUpdated,
         refreshQuotes: fetchLiveQuotes,
+        addQuoteSymbol,
       }}
     >
       {children}

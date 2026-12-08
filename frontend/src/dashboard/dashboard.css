@@ -946,3 +946,80 @@ body.dark-theme .profile-dropdown {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.4; transform: scale(0.85); }
 }
+
+
+/* Watchlist Search Results Dropdown */
+.search-results-box {
+  border-bottom: 1px solid #e5e7eb;
+  background-color: #f8fafc;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.search-results-header {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  padding: 6px 14px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.search-result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  border-bottom: 1px solid #f1f5f9;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.search-result-row:hover {
+  background-color: #eef2ff;
+}
+
+.search-result-symbol {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-right: 6px;
+}
+
+.search-result-exchange {
+  font-size: 10px;
+  font-weight: 600;
+  color: #475569;
+  background-color: #e2e8f0;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.search-result-name {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.search-add-btn {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid #387ed1;
+  background-color: #387ed1;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.search-add-btn.added {
+  background-color: #e2e8f0;
+  border-color: #cbd5e1;
+  color: #64748b;
+  cursor: default;
+}
+
+.search-result-empty {
+  font-size: 12px;
+  color: #94a3b8;
+  padding: 10px 14px;
+  text-align: center;
+}
