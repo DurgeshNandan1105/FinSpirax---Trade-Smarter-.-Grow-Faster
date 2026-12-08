@@ -56,7 +56,7 @@ const POPULAR_STOCKS = [
   { symbol: "TSLA", name: "Tesla, Inc.", exchange: "NASDAQ", yahoo: "TSLA", twelveData: "TSLA", basePrice: 352.2 },
 ];
 
-const CACHE_TTL_MS = 20 * 1000; // 20 seconds cache to respect free-tier rate limits
+const CACHE_TTL_MS = 60 * 1000; // 60 seconds cache to stay within Twelve Data's 8 credits/min free tier
 let cachedResult = null;
 let lastFetchTime = 0;
 
@@ -75,7 +75,10 @@ function formatQuote(price, prevClose) {
 }
 
 async function fetchFromTwelveData(apiKey) {
-  const entries = Object.entries(SYMBOL_MAP).filter(([, m]) => m.twelveData);
+  // Twelve Data free tier allows max 8 API credits/minute, so cap batch at 8 symbols
+  const entries = Object.entries(SYMBOL_MAP)
+    .filter(([, m]) => m.twelveData && !m.twelveData.includes("NIFTY") && !m.twelveData.includes("SENSEX"))
+    .slice(0, 8);
   const symbolsQuery = entries.map(([, m]) => m.twelveData).join(",");
   const url = `https://api.twelvedata.com/quote?symbol=${encodeURIComponent(symbolsQuery)}&apikey=${apiKey}`;
 
@@ -86,7 +89,7 @@ async function fetchFromTwelveData(apiKey) {
 
   const quotes = {};
   for (const [internalSymbol, mapping] of entries) {
-    const item = data[mapping.twelveData];
+    const item = entries.length === 1 ? data : data[mapping.twelveData];
     if (item && item.close && !item.code) {
       quotes[internalSymbol] = formatQuote(item.close, item.previous_close || item.open);
     }
@@ -206,13 +209,16 @@ module.exports.GetLiveQuotes = async (req, res) => {
       }
     }
 
-    // 3. Try Yahoo Finance public endpoint (zero-key fallback)
-    if (!quotes) {
+    // 3. Fill any missing symbols (e.g. indices or plan-restricted tickers) from Yahoo Finance
+    if (!quotes || Object.keys(quotes).length < Object.keys(SYMBOL_MAP).length) {
       try {
-        quotes = await fetchFromYahoo();
-        source = "yahoo";
+        const yahooQuotes = await fetchFromYahoo();
+        quotes = { ...yahooQuotes, ...(quotes || {}) };
+        if (source === "simulated") source = "yahoo";
       } catch (err) {
-        console.warn("Yahoo quote fetch failed, falling back to simulated ticks:", err.message);
+        if (!quotes) {
+          console.warn("Yahoo quote fetch failed, falling back to simulated ticks:", err.message);
+        }
       }
     }
 
